@@ -1,0 +1,12 @@
+{
+  "name": "dtc-seo-skill",
+  "description": "Focused DTC e-commerce & blog SEO + GEO skills with zero-dependency deterministic Python auditors for Operators and Engineers.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Lee-NG915"
+  },
+  "homepage": "https://github.com/Lee-NG915/dtc-seo-skill",
+  "repository": "https://github.com/Lee-NG915/dtc-seo-skill",
+  "license": "MIT",
+  "skills": "./skills"
+}
