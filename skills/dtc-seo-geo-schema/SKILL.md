@@ -2,7 +2,7 @@
 name: dtc-seo-geo-schema
 description: >-
   Schema.org JSON-LD validation/generation and Generative Engine Optimization
-  (GEO / AI Search visibility) for DTC e-commerce stores and blogs. Use when
+  (GEO / AI Search visibility) for DTC e-commerce storefronts. Use when
   auditing or generating Product, ProductGroup, Offer, MerchantReturnPolicy,
   OfferShippingDetails, Article, FAQPage, BreadcrumbList, or Organization
   JSON-LD; configuring robots.txt for AI crawlers (OAI-SearchBot vs GPTBot,

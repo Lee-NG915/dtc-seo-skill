@@ -57,7 +57,7 @@ Scale landing pages from structured catalog, comparison, or attribute data **onl
 3. **Reusable Template + Staged Rollout**: Ship a master template + sample 10–20 pages first, verify indexation and impressions over 28 days before generating hundreds.
 
 ### Playbook 5: Product-Led Interactive SEO (`产品驱动型SEO`)
-When shoppers want to **calculate, measure, simulate, or compare**, build a lightweight interactive tool that AI summaries cannot replace and blogs naturally link to:
+When shoppers want to **calculate, measure, simulate, or compare**, build a lightweight interactive tool that AI summaries cannot replace and external publishers naturally link to:
 1. **Identify Interactive Demand**: e.g., *Sofa & Room Clearance Calculator*, *Dining Table Seating & Rug Size Sizer*, *Apparel Fit & Layering Finder*, *Skincare Routine Compatibility Checker*, *Side-by-Side Model Spec Comparator*.
 2. **Select Highest-Leverage Tool**: Pick 1 tool tied directly to your highest-margin product category.
 3. **Output Dual Spec**:

@@ -1,4 +1,4 @@
-# Core Web Vitals (CWV) Surgery Playbook for DTC & Blogs
+# Core Web Vitals (CWV) Surgery Playbook for DTC Storefronts
 
 Target p75 Real-User Field Thresholds:
 - **LCP (Largest Contentful Paint)** <= `2.5s`

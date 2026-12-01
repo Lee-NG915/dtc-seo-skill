@@ -1,26 +1,24 @@
 ---
 name: dtc-seo-content
 description: >-
-  AEO/GEO topic clusters, evidence-slotted content briefs, semantic entity
-  coverage, decaying article refresh, and internal link architecture for both
-  DTC brand blogs and standalone personal/editorial blogs. Use when planning
-  content pillars and satellite articles, writing SEO content briefs, auditing
-  topical entities and pre-publish fact checks, refreshing declining blog posts,
-  or building internal links (including Blog-to-Collection/Product money links
-  and orphan page detection without needing GSC).
+  AEO/GEO buying-guide topic clusters, evidence-slotted content briefs, semantic
+  entity coverage, decaying guide refresh, and commercial internal link
+  architecture for DTC e-commerce storefronts. Use when planning buying-guide
+  pillars and comparison articles, writing SEO content briefs, auditing topical
+  entities and pre-publish fact checks, refreshing declining guides, or building
+  internal links into Collection (PLP) and Product (PDP) money pages (including
+  orphan page detection without needing GSC).
 ---
 
-# AEO Content Clusters, Editorial Briefs & Internal Link Engine (`dtc-seo-content`)
+# AEO Buying-Guide Clusters, Editorial Briefs & Internal Link Engine (`dtc-seo-content`)
 
-Works seamlessly in **two modes** (check `.agents/seo-context.md` or infer from project):
-- **`dtc-store` Mode**: Editorial content builds topical authority AND acts as a commercial bridge feeding contextual link equity and high-intent shoppers into **Collections (PLPs)** and **Products (PDPs)**.
-- **`content-blog` Mode (Personal / Tech / Niche Blog)**: Maximizes topical authority, first-hand E-E-A-T differentiation, AI/GEO citations, and pillar-to-satellite reader depth without forcing e-commerce blocks.
+Turn DTC storefront editorial hubs, buying guides, and comparison pages into both **topical authority engines** (for Google Search and AI citations) and **commercial internal-link bridges** that funnel high-intent shoppers directly into **Collections (PLPs)** and **Products (PDPs)**.
 
 ---
 
 ## 1. Deterministic Internal Link Graph Scan
 
-Before planning internal links on an existing codebase, markdown blog, or live site, run the zero-dependency link graph analyzer (works **without** GSC, even on pre-launch local repos!):
+Before planning internal links on an existing storefront codebase, guide directory, or live site, run the zero-dependency link graph analyzer (works **without** GSC, even on pre-launch local repos!):
 
 ```bash
 # Scan local Markdown / MDX / Astro / Next.js / Liquid content directory
@@ -52,7 +50,7 @@ Design MECE (Mutually Exclusive, Collectively Exhaustive) content clusters that 
 3. **Wire the Cluster Link Topology Upfront**:
    - Pillar ↔ Every Satellite (bidirectional contextual links).
    - Satellite → Adjacent Next-Step Satellite.
-   - *(DTC Mode)* Every cluster page → 1–2 exact-fit PLPs + 2–3 featured PDPs. See [aeo-and-linking-playbooks.md](./references/aeo-and-linking-playbooks.md).
+   - Every buying-guide / cluster page → 1–2 exact-fit PLPs + 2–3 featured PDPs (when commercial catalog pages exist). See [aeo-and-linking-playbooks.md](./references/aeo-and-linking-playbooks.md).
 
 ### Playbook 2: Evidence-Slotted Content Brief (`内容简报`)
 Never hand a writer—or an AI drafter—a bare list of H2s that produces generic filler. Every brief MUST follow 3 steps:
@@ -68,7 +66,7 @@ Ensure comprehensive topical depth without keyword stuffing:
 
 ### Playbook 4: Pre- & Post-Launch Internal Link Engineering (`内链建设`)
 Treat internal linking as a pre-publish checklist item, never an afterthought:
-1. **Pick Priority Target Pages** (new Collection, flagship PDP, or cornerstone blog guide).
+1. **Pick Priority Target Pages** (new Collection, flagship PDP, or cornerstone buying guide).
 2. **Select Contextual Source Pages**: Identify 5–10 topically related existing pages (via `analyze_internal_links.py`, `site:domain.com "topic"`, or GSC top-impression pages).
 3. **Deliver Ready-to-Paste Link Insertion Rows**:
    - Exact **Source URL/File** → **Target URL** → **Natural Descriptive Anchor Text** (vary anchors naturally; ban generic `here`/`read more`) → **Drafted insertion sentence** ready for the operator or developer to paste before launch!

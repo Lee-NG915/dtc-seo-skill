@@ -3,7 +3,7 @@ name: dtc-seo-audit
 description: >-
   Deterministic + LLM technical SEO, 9-point URL indexability, Sitemap URL
   inventory, DTC crawl-trap, Core Web Vitals, and international hreflang auditor
-  for e-commerce storefronts and blogs. Use when the user asks to audit a site
+  for DTC e-commerce storefronts. Use when the user asks to audit a storefront
   or page URL, check why pages are not indexed in Google, inspect robots.txt /
   sitemap.xml / canonicals / 404s, diagnose Shopify or Next.js faceted filter
   duplication and out-of-stock URLs, find the slowest pages hurting Core Web

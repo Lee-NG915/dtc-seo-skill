@@ -3,7 +3,7 @@ name: dtc-seo-keywords
 description: >-
   High-intent keyword research, Google Search Console (GSC) Quick Wins (pos
   3-12), keyword cannibalization resolution, and DTC Category x Scenario x
-  Attribute matrix builder for e-commerce stores and blogs. Use when the user
+  Attribute matrix builder for DTC e-commerce storefronts. Use when the user
   wants to find keywords that drive real buyers instead of zero-click AI
   traffic, analyze a GSC CSV export, boost pages ranking positions 3 to 12,
   resolve two pages competing for the same query, or expand a broad product

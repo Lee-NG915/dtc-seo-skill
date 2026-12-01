@@ -211,7 +211,7 @@ def summarize_graph(known_routes: Set[str], edges: List[Dict[str, Any]]) -> Dict
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Analyze internal link architecture & Blog->Storefront money links.")
+    ap = argparse.ArgumentParser(description="Analyze internal link architecture & Guide->Storefront money links.")
     group = ap.add_mutually_exclusive_group(required=True)
     group.add_argument("--dir", help="Local codebase/content directory to scan")
     group.add_argument("--url", help="Live seed URL to crawl (lightweight sample)")

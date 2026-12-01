@@ -147,10 +147,10 @@ Sitemap: https://example.com/sitemap.xml
 
 ---
 
-## 4. Clean `llms.txt` Template (DTC Store or Personal Blog)
+## 4. Clean `llms.txt` Template (DTC Storefront)
 
 ```markdown
-# BrandName / BlogName
+# BrandName
 
 > Concise 1-sentence positioning: Direct-to-consumer solid wood & performance-fabric furniture engineered for apartment living, shipping across US/CA/AU with a 30-day home trial.
 

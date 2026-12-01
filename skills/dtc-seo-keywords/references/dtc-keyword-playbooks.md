@@ -1,4 +1,4 @@
-# DTC & Blog Keyword Mapping Templates and Decision Rules
+# DTC Storefront Keyword Mapping Templates and Decision Rules
 
 ## 1. SERP Archetype → Page Type Matching Matrix
 
@@ -8,7 +8,7 @@ Never fight Google's dominant page format for a keyword:
 | :--- | :--- | :--- | :--- |
 | Category grids (`Wayfair`, `Burrow`, `Allbirds` PLPs) | Wants to browse options, prices, and filters | **Collection / Category Page (PLP)** | Writing a 2,500-word blog post that will never crack Top 5 |
 | Single product pages + Merchant listings | Looking for a specific SKU, model, or narrow spec | **Product Detail Page (PDP)** (or indexable variant URL) | Creating an empty wrapper collection around 1 product |
-| Listicle roundups & buying guides (`Wirecutter`, `Best X for Y`) | Weighing trade-offs across options before choosing | **Editorial Buying Guide / Blog Post** (with product comparison table) | Stuffing 2,000 words onto a PDP |
+| Listicle roundups & buying guides (`Wirecutter`, `Best X for Y`) | Weighing trade-offs across options before choosing | **Storefront Buying Guide** (with product comparison table) | Stuffing 2,000 words onto a PDP |
 | Head-to-head reviews (`Brand A vs Brand B`, `X Review`) | Final pre-purchase validation & objection check | **Comparison Page (`/compare/a-vs-b`)** or **In-Depth Review Post** | Hiding comparisons inside generic FAQ accordions |
 | Calculators / interactive charts (`rug size calculator`) | Needs a deterministic answer for their exact inputs | **Product-Led Interactive Tool Page** + recommended SKUs | Static wall of text explaining formulas manually |
 

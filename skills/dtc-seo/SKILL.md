@@ -2,22 +2,22 @@
 name: dtc-seo
 description: >-
   End-to-end SEO and GEO (Generative Engine Optimization) orchestrator for DTC
-  e-commerce storefronts and content/personal blogs. Use when the user asks for
-  an overall SEO/GEO strategy, 90-day growth roadmap, organic traffic drop
-  diagnosis, project SEO setup, or a multi-step SEO workflow when unsure which
-  specialist skill applies. Initializes shared project context
-  (.agents/seo-context.md) and routes to technical auditing, keyword/GSC
-  analysis, storefront PDP/PLP optimization, AEO content/internal linking, and
-  Schema/AI-search visibility with dual Operator + Engineer deliverables.
+  e-commerce storefronts. Use when the user asks for an overall storefront
+  SEO/GEO strategy, 90-day growth roadmap, organic traffic drop diagnosis,
+  project SEO setup, or a multi-step SEO workflow when unsure which specialist
+  skill applies. Initializes shared project context (.agents/seo-context.md) and
+  routes to technical auditing, keyword/GSC analysis, storefront PDP/PLP
+  optimization, AEO buying-guide content/internal linking, and Schema/AI-search
+  visibility with dual Operator + Engineer deliverables.
 ---
 
-# DTC & Blog SEO/GEO Master Orchestrator (`dtc-seo`)
+# DTC Storefront SEO/GEO Master Orchestrator (`dtc-seo`)
 
-Deliver evidence-backed organic search and AI-search (Google AI Overviews, ChatGPT Search, Perplexity) growth for **DTC e-commerce storefronts** and **content/personal blogs**—built for both **Operators (运营)** and **Engineers (研发)** to act immediately without fluff.
+Deliver evidence-backed organic search and AI-search (Google AI Overviews, ChatGPT Search, Perplexity) growth for **DTC e-commerce storefronts**—built for both **Operators (运营)** and **Engineers (研发)** to act immediately without fluff.
 
 ## 1. Strict Scope & Anti-Noise Guardrails
 
-- **In Scope**: DTC storefronts (Shopify, Next.js, Astro, Nuxt, WooCommerce, custom headless) and standalone or brand blogs.
+- **In Scope**: DTC e-commerce storefronts (Shopify, Next.js, Astro, Nuxt, WooCommerce, custom headless) across Home, Collection (PLP), Product (PDP), Comparison, and Buying-Guide hubs.
 - **Out of Scope (Never Drift Here)**:
   - No brick-and-mortar Local SEO / Google Business Profile map-pack tactics.
   - No agency sales CRM, client cold-pitch proposals, or community self-promotion.
@@ -31,7 +31,7 @@ Deliver evidence-backed organic search and AI-search (Google AI Overviews, ChatG
 
 Before running any multi-step workflow, check if `.agents/seo-context.md` exists in the workspace:
 
-1. **If it exists**: Read it first so you immediately know the site mode (`dtc-store` vs `content-blog`), tech stack, target market/locale, brand terms, hero categories/pillars, and top competitors.
+1. **If it exists**: Read it first so you immediately know the storefront tech stack, target market/locale, brand terms, hero categories (PLPs/PDPs), buyer objections, and top competitors.
 2. **If it does not exist**:
    - Inspect the codebase (`package.json`, `shopify.app.toml`, `astro.config.*`, `next.config.*`, `content/`) or target URL to infer what you can.
    - When the user wants ongoing optimization on this project, create `.agents/seo-context.md` using [context-template.md](./references/context-template.md) (ask at most 2–3 brief questions only if critical context cannot be inferred).
@@ -48,7 +48,7 @@ Route specific jobs directly to the matching specialist skill so context stays l
 | Site feels slow, poor LCP/INP/CLS, heavy Shopify apps/scripts | `dtc-seo-audit` | Core Web Vitals Top-5 Slowest Pages & Script Triage |
 | "What keywords should we target?", GSC export analysis, ranking pos 3–12 stagnation, two pages competing | `dtc-seo-keywords` | Commercial/AI-Resistant Keywords, GSC Quick Wins, Cannibalization, Category×Scenario×Attribute Matrix |
 | Optimize Collection (PLP) or Product (PDP) pages, low conversion copy, buyer hesitation, scale landing pages, interactive calculators | `dtc-seo-storefront` | Buyer Objection Proofing, 5–7 Strategic FAQs, Programmatic SEO (`pSEO`), Product-Led Interactive Tools |
-| Topic clusters, article content briefs, E-E-A-T entity gaps, decaying blog posts, internal linking | `dtc-seo-content` | AEO Content Clusters, Evidence-Slot Content Briefs, Semantic Entities, Blog→Money-Page Internal Linking |
+| Topic clusters, buying-guide briefs, E-E-A-T entity gaps, content refresh, internal linking | `dtc-seo-content` | AEO Buying-Guide Clusters, Evidence-Slot Briefs, Semantic Entities, Guide→PLP/PDP Internal Linking |
 | Missing rich snippets, `Product`/`ProductGroup`/`Article` JSON-LD, AI crawler rules (`OAI-SearchBot` vs `GPTBot`), ChatGPT/Perplexity citations, `llms.txt` | `dtc-seo-geo-schema` | Verified JSON-LD Engineering, AI Crawler Matrix, GEO Citability Blocks |
 
 ---
@@ -63,7 +63,7 @@ Evaluate strictly in **search pipeline dependency order**—never blame an "algo
 4. **Query × Page × Country Slice**: Separate **brand vs non-brand**, **PLP vs PDP vs Blog**, and **rank drop vs CTR drop** (e.g., AI Overviews or lost Product rich snippets compressing CTR while average position stays flat).
 5. **Competitor & Intent Shift**: Check live SERP composition (did Google shift a query from Blog guides to Collection grids, or vice versa?).
 
-### Workflow B: 90-Day DTC / Blog SEO & GEO Execution Roadmap
+### Workflow B: 90-Day DTC Storefront SEO & GEO Execution Roadmap
 Structure every roadmap into three concrete sprints:
 - **Days 1–15 (Unblock & Quick Wins)**: Fix P1 indexation/canonical/schema blockers; execute GSC Pos 3–12 Quick Wins on existing money pages; resolve top cannibalization pairs.
 - **Days 16–45 (Storefront & Money-Page Strengthening)**: Upgrade top PLPs & PDPs with Category×Scenario architecture, VOC buyer-objection blocks, 5–7 strategic FAQs, `ProductGroup` + shipping/return JSON-LD, and GEO citable spec tables.

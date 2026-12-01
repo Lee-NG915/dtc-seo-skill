@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Google Search Console (GSC) CSV/TSV deterministic analyzer for DTC & Blog SEO.
+Google Search Console (GSC) CSV/TSV deterministic analyzer for DTC Storefront SEO.
 Finds Quick Wins (pos 3-12), Striking Distance (pos 13-20), Keyword Cannibalization,
 and classifies Commercial/Decision Intent vs AI Zero-Click Risk.
 100% Python 3 standard library.

@@ -6,13 +6,12 @@ Save this file at `.agents/seo-context.md` in the target project workspace so ev
 # SEO & GEO Project Context
 
 - **Last Updated**: YYYY-MM-DD
-- **Site Mode**: `dtc-store` | `content-blog` | `hybrid-dtc-and-blog`
 - **Primary Domain**: https://example.com
-- **Tech Stack**: (e.g., Shopify Liquid 2.0 / Next.js 15 App Router / Astro 5 / WordPress)
+- **Tech Stack**: (e.g., Shopify Liquid 2.0 / Next.js App Router / Astro / Custom Headless)
 - **Target Markets & Locales**: (e.g., US `en-US` primary, AU `en-AU`, UK `en-GB`)
 - **Brand Terms (Exclude in Non-Brand Quick Wins)**: (e.g., BrandName, Brand Name)
 
-## Business & Merchandising Core (DTC Mode)
+## Storefront & Merchandising Core
 - **Hero Categories (PLPs)**:
   1. `/collections/...` — Margin / Priority: High
   2. `/collections/...` — Margin / Priority: High
@@ -23,12 +22,12 @@ Save this file at `.agents/seo-context.md` in the target project workspace so ev
 - **Shipping, Warranty & Return Proof Points**:
   - (e.g., Free shipping over $X, 30-day trial, 5-year frame warranty)
 
-## Editorial & Authority Core (Blog Mode)
-- **Core Topic Pillars**:
+## Buying Guides & E-E-A-T Assets
+- **Core Buying-Guide / Comparison Pillars**:
   1. ...
   2. ...
-- **First-Hand Experience / E-E-A-T Assets**:
-  - (e.g., In-house material lab tests, real customer room photos, founder engineering benchmarks)
+- **First-Hand Proof Assets**:
+  - (e.g., In-house material lab tests, real customer room photos, durability test metrics)
 
 ## Top Organic / GEO Competitors
 1. `competitor-a.com` — Strength: ...
