@@ -1,0 +1,83 @@
+---
+name: dtc-seo
+description: >-
+  End-to-end SEO and GEO (Generative Engine Optimization) orchestrator for DTC
+  e-commerce storefronts and content/personal blogs. Use when the user asks for
+  an overall SEO/GEO strategy, 90-day growth roadmap, organic traffic drop
+  diagnosis, project SEO setup, or a multi-step SEO workflow when unsure which
+  specialist skill applies. Initializes shared project context
+  (.agents/seo-context.md) and routes to technical auditing, keyword/GSC
+  analysis, storefront PDP/PLP optimization, AEO content/internal linking, and
+  Schema/AI-search visibility with dual Operator + Engineer deliverables.
+---
+
+# DTC & Blog SEO/GEO Master Orchestrator (`dtc-seo`)
+
+Deliver evidence-backed organic search and AI-search (Google AI Overviews, ChatGPT Search, Perplexity) growth for **DTC e-commerce storefronts** and **content/personal blogs**—built for both **Operators (运营)** and **Engineers (研发)** to act immediately without fluff.
+
+## 1. Strict Scope & Anti-Noise Guardrails
+
+- **In Scope**: DTC storefronts (Shopify, Next.js, Astro, Nuxt, WooCommerce, custom headless) and standalone or brand blogs.
+- **Out of Scope (Never Drift Here)**:
+  - No brick-and-mortar Local SEO / Google Business Profile map-pack tactics.
+  - No agency sales CRM, client cold-pitch proposals, or community self-promotion.
+  - No paid media bidding (Google Ads / Meta Ads / Shopping CPC), ASO, or spammy backlink outreach/directory blasts.
+  - **No Vanity Scores & No Fabricated Metrics**: Never invent search volume, KD, CTR, or a fake "SEO Score: 78/100". Follow [evidence-gates.md](./references/evidence-gates.md).
+- **Language Rule**: Match the user's conversation language for explanations and action plans; match the target market language for generated Title tags, Meta descriptions, H1s, FAQs, and copy.
+
+---
+
+## 2. Step 0: Load or Initialize Shared Site Context
+
+Before running any multi-step workflow, check if `.agents/seo-context.md` exists in the workspace:
+
+1. **If it exists**: Read it first so you immediately know the site mode (`dtc-store` vs `content-blog`), tech stack, target market/locale, brand terms, hero categories/pillars, and top competitors.
+2. **If it does not exist**:
+   - Inspect the codebase (`package.json`, `shopify.app.toml`, `astro.config.*`, `next.config.*`, `content/`) or target URL to infer what you can.
+   - When the user wants ongoing optimization on this project, create `.agents/seo-context.md` using [context-template.md](./references/context-template.md) (ask at most 2–3 brief questions only if critical context cannot be inferred).
+
+---
+
+## 3. Task Routing Matrix (14 High-Frequency Playbooks)
+
+Route specific jobs directly to the matching specialist skill so context stays lean:
+
+| User Goal / Symptom | Target Specialist Skill | Core Playbook |
+| :--- | :--- | :--- |
+| Page not indexed, crawl waste, faceted URL bloat, broken canonicals/hreflang, full technical check | `dtc-seo-audit` | 9-Point Index Audit, Sitemap Inventory, Storefront Crawl Traps |
+| Site feels slow, poor LCP/INP/CLS, heavy Shopify apps/scripts | `dtc-seo-audit` | Core Web Vitals Top-5 Slowest Pages & Script Triage |
+| "What keywords should we target?", GSC export analysis, ranking pos 3–12 stagnation, two pages competing | `dtc-seo-keywords` | Commercial/AI-Resistant Keywords, GSC Quick Wins, Cannibalization, Category×Scenario×Attribute Matrix |
+| Optimize Collection (PLP) or Product (PDP) pages, low conversion copy, buyer hesitation, scale landing pages, interactive calculators | `dtc-seo-storefront` | Buyer Objection Proofing, 5–7 Strategic FAQs, Programmatic SEO (`pSEO`), Product-Led Interactive Tools |
+| Topic clusters, article content briefs, E-E-A-T entity gaps, decaying blog posts, internal linking | `dtc-seo-content` | AEO Content Clusters, Evidence-Slot Content Briefs, Semantic Entities, Blog→Money-Page Internal Linking |
+| Missing rich snippets, `Product`/`ProductGroup`/`Article` JSON-LD, AI crawler rules (`OAI-SearchBot` vs `GPTBot`), ChatGPT/Perplexity citations, `llms.txt` | `dtc-seo-geo-schema` | Verified JSON-LD Engineering, AI Crawler Matrix, GEO Citability Blocks |
+
+---
+
+## 4. Master Workflows (Handled Directly Here)
+
+### Workflow A: Organic Traffic or Indexing Drop Triage
+Evaluate strictly in **search pipeline dependency order**—never blame an "algorithm update" from timing alone:
+1. **Measurement & Tracking Integrity**: Confirm GA4/GSC property scope (domain vs URL-prefix, `http`/`www` shift, cookie banner blocking analytics).
+2. **Access & Crawl (`robots.txt` / WAF / CDN / Hosting)**: Check accidental `Disallow`, bot firewall blocks (Cloudflare challenge on bots), or `5xx` spikes.
+3. **Render & Index Eligibility**: Check `noindex` tags, SSR/CSR regression (empty body before hydration), canonical tags pointing to wrong URLs, or deleted/redirected templates.
+4. **Query × Page × Country Slice**: Separate **brand vs non-brand**, **PLP vs PDP vs Blog**, and **rank drop vs CTR drop** (e.g., AI Overviews or lost Product rich snippets compressing CTR while average position stays flat).
+5. **Competitor & Intent Shift**: Check live SERP composition (did Google shift a query from Blog guides to Collection grids, or vice versa?).
+
+### Workflow B: 90-Day DTC / Blog SEO & GEO Execution Roadmap
+Structure every roadmap into three concrete sprints:
+- **Days 1–15 (Unblock & Quick Wins)**: Fix P1 indexation/canonical/schema blockers; execute GSC Pos 3–12 Quick Wins on existing money pages; resolve top cannibalization pairs.
+- **Days 16–45 (Storefront & Money-Page Strengthening)**: Upgrade top PLPs & PDPs with Category×Scenario architecture, VOC buyer-objection blocks, 5–7 strategic FAQs, `ProductGroup` + shipping/return JSON-LD, and GEO citable spec tables.
+- **Days 46–90 (Content Flywheel & Scale)**: Launch AEO topic clusters that funnel internal link equity into PLPs/PDPs, refresh decaying posts, and roll out gated Programmatic SEO comparisons (`Brand vs Competitor`) or 1 Product-Led sizing/comparison tool.
+
+---
+
+## 5. Mandatory Dual-Role Output Contract
+
+Every deliverable across the `dtc-seo` suite MUST end with actionable clarity for both roles (omit a role block only when purely irrelevant, e.g., pure keyword brainstorming):
+
+1. **Pre-Decision Verdict Card**:
+   - **State**: `Critical` | `Needs Improvement` | `Healthy`
+   - **Evidence Ledger**: Explicitly tag claims as `[Observed]` (with URL/file/script proof), `[Inferred]`, or `[Unknown — Needs GSC/Crawl Data]`.
+   - **Prioritized Actions (`P1` / `P2` / `P3`)**: Each with **Impact**, **Confidence**, **Effort**, and **How to Verify**.
+2. **Operator Handoff (`运营直接执行`)**: Ready-to-use tables (TDK rewrites, keyword-to-URL maps, collection taxonomy, objection-proof copy, FAQ pairs, editorial briefs, internal link source→anchor→target sheet).
+3. **Engineer Handoff (`研发代码落地`)**: File paths, exact HTML/Liquid/JSX/Astro metadata & JSON-LD diffs, `robots.txt`/canonical rules, rollback notes, and CLI verification commands.

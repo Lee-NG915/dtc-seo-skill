@@ -1,0 +1,18 @@
+{
+  "name": "dtc-seo-skill",
+  "displayName": "DTC & Blog SEO + GEO Suite",
+  "description": "Evidence-gated SEO and Generative Engine Optimization (GEO) skills and zero-dependency Python scripts for DTC e-commerce storefronts and blogs, built for both Operators and Engineers.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Lee-NG915",
+    "url": "https://github.com/Lee-NG915"
+  },
+  "homepage": "https://github.com/Lee-NG915/dtc-seo-skill",
+  "repository": "https://github.com/Lee-NG915/dtc-seo-skill",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit https://example.com for 9-point indexability, sitemap inventory, and GEO readiness, then save an HTML report",
+    "Analyze my GSC CSV export to find position 3-12 Quick Wins and keyword cannibalization pairs",
+    "Build an AEO topic cluster, buyer objection proof table, and 6 strategic FAQs for our flagship product category"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "dtc-seo-skill",
+  "owner": {
+    "name": "Lee-NG915",
+    "url": "https://github.com/Lee-NG915"
+  },
+  "metadata": {
+    "description": "Focused DTC e-commerce & blog SEO + GEO skills with deterministic Python auditors for Operators and Engineers",
+    "version": "1.0.0",
+    "repository": "https://github.com/Lee-NG915/dtc-seo-skill"
+  },
+  "plugins": [
+    {
+      "name": "dtc-seo-skill",
+      "description": "1 orchestrator + 5 specialist SEO/GEO skills (Technical & 9-Point Index Audit, GSC Quick Wins & Cannibalization, DTC Storefront Objections/FAQ/pSEO/Tools, AEO Content Clusters & Internal Links, JSON-LD Schema & AI Search Visibility)",
+      "source": "./"
+    }
+  ]
+}
