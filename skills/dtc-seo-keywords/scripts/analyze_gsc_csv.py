@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Google Search Console (GSC) CSV/TSV deterministic analyzer for DTC Storefront SEO.
-Finds Quick Wins (pos 3-12), Striking Distance (pos 13-20), Keyword Cannibalization,
-and classifies Commercial/Decision Intent vs AI Zero-Click Risk.
+Finds Quick Wins (pos 3-12), Striking Distance (pos 13-20), and exact-query
+URL coexistence candidates, with explicit intent and AI-resistance hypotheses.
 100% Python 3 standard library.
 """
 
@@ -21,6 +21,25 @@ CTR_BENCHMARK = {
     1: 0.28, 2: 0.15, 3: 0.10, 4: 0.07, 5: 0.055,
     6: 0.042, 7: 0.034, 8: 0.028, 9: 0.024, 10: 0.020,
     11: 0.015, 12: 0.012,
+}
+
+BUSINESS_PRIORITY_RANK = {
+    "deprioritized": 0,
+    "low": 1,
+    "medium": 2,
+    "high": 3,
+}
+
+CTR_BELOW_REFERENCE_RANK = {
+    True: 2,
+    False: 1,
+    None: 0,
+}
+
+BUSINESS_INTENT_BUCKETS = {
+    "transactional_purchase",
+    "commercial_investigation",
+    "comparison_evaluation",
 }
 
 COMMERCIAL_DECISION_PATTERNS = re.compile(
@@ -76,6 +95,10 @@ def map_columns(headers: List[str]) -> Dict[str, int]:
             mapping.setdefault("ctr", idx)
         elif any(k in h for k in ["position", "排名"]):
             mapping.setdefault("position", idx)
+        elif any(k in h for k in ["device", "设备", "裝置"]):
+            mapping.setdefault("device", idx)
+        elif any(k in h for k in ["country", "国家", "國家"]):
+            mapping.setdefault("country", idx)
     return mapping
 
 
@@ -93,10 +116,30 @@ def classify_query_intent(query: str) -> Dict[str, Any]:
         bucket = "informational_zero_click_risk"
     else:
         bucket = "informational_research"
+    if is_zero_click_risk:
+        resistance_hypothesis = "low"
+        resistance_basis = "definition_or_simple_fact_query_pattern"
+    elif is_commercial:
+        resistance_hypothesis = "high"
+        resistance_basis = "commercial_or_decision_query_pattern"
+    else:
+        resistance_hypothesis = "unknown"
+        resistance_basis = "insufficient_evidence_from_query_text"
     return {
         "intent_bucket": bucket,
-        "ai_resistant_visit_likely": not is_zero_click_risk,
+        "ai_click_resistance_hypothesis": resistance_hypothesis,
+        "ai_resistance_basis": resistance_basis,
     }
+
+
+def business_priority_for_intent(intent_bucket: str) -> str:
+    if intent_bucket in BUSINESS_INTENT_BUCKETS:
+        return "high"
+    if intent_bucket == "informational_zero_click_risk":
+        return "deprioritized"
+    if intent_bucket == "informational_research":
+        return "medium"
+    return "low"
 
 
 def load_rows(csv_path: str) -> Tuple[Dict[str, int], List[Dict[str, Any]]]:
@@ -116,6 +159,10 @@ def load_rows(csv_path: str) -> Tuple[Dict[str, int], List[Dict[str, Any]]]:
                 item["query"] = raw[col_map["query"]].strip()
             if "page" in col_map and col_map["page"] < len(raw):
                 item["page"] = raw[col_map["page"]].strip()
+            if "device" in col_map and col_map["device"] < len(raw):
+                item["device"] = raw[col_map["device"]].strip().lower()
+            if "country" in col_map and col_map["country"] < len(raw):
+                item["country"] = raw[col_map["country"]].strip().lower()
             clicks = parse_number(raw[col_map["clicks"]]) if "clicks" in col_map and col_map["clicks"] < len(raw) else 0.0
             impr = parse_number(raw[col_map["impressions"]]) if "impressions" in col_map and col_map["impressions"] < len(raw) else 0.0
             ctr_val = parse_number(raw[col_map["ctr"]]) if "ctr" in col_map and col_map["ctr"] < len(raw) else (clicks / impr if impr > 0 else 0.0)
@@ -132,8 +179,67 @@ def load_rows(csv_path: str) -> Tuple[Dict[str, int], List[Dict[str, Any]]]:
     return col_map, rows
 
 
+def position_band(position: float) -> str:
+    if position < 3.0:
+        return "1_to_2"
+    if position < 6.0:
+        return "3_to_5"
+    if position < 9.0:
+        return "6_to_8"
+    if position <= 12.5:
+        return "9_to_12"
+    if position <= 20.5:
+        return "13_to_20"
+    return "over_20"
+
+
+def row_intent_bucket(row: Dict[str, Any]) -> str:
+    if row.get("query"):
+        return classify_query_intent(row["query"])["intent_bucket"]
+    return "page_level_aggregate"
+
+
+def find_internal_ctr_reference(
+    row: Dict[str, Any], rows: List[Dict[str, Any]]
+) -> Optional[Dict[str, Any]]:
+    segment = {
+        "position_band": position_band(row["position"]),
+        "intent_bucket": row_intent_bucket(row),
+    }
+    for dimension in ("device", "country"):
+        if row.get(dimension):
+            segment[dimension] = row[dimension]
+
+    peers = []
+    for candidate in rows:
+        if candidate is row or candidate["impressions"] <= 0:
+            continue
+        if position_band(candidate["position"]) != segment["position_band"]:
+            continue
+        if row_intent_bucket(candidate) != segment["intent_bucket"]:
+            continue
+        if any(
+            candidate.get(dimension, "") != row.get(dimension, "")
+            for dimension in ("device", "country")
+        ):
+            continue
+        peers.append(candidate)
+
+    if not peers:
+        return None
+    impressions = sum(peer["impressions"] for peer in peers)
+    clicks = sum(peer["clicks"] for peer in peers)
+    return {
+        "type": "internal_segmented",
+        "value": round(clicks / impressions, 4),
+        "sample_rows": len(peers),
+        "impressions": impressions,
+        "segment": segment,
+    }
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Analyze GSC CSV export for Quick Wins (pos 3-12), Striking Distance, and Cannibalization.")
+    ap = argparse.ArgumentParser(description="Analyze GSC CSV export for Quick Wins, Striking Distance, and URL coexistence candidates.")
     ap.add_argument("csv_file", help="Path to GSC Queries CSV, Pages CSV, or combined Query+Page CSV")
     ap.add_argument("--pages-csv", help="Optional second CSV (Pages table) if main file is Queries-only")
     ap.add_argument("--brand", default="", help="Comma-separated brand terms to exclude from non-brand Quick Wins")
@@ -153,6 +259,11 @@ def main():
         ql = q.lower()
         return any(bt in ql for bt in brand_terms)
 
+    reference_rows = [
+        row for row in rows
+        if not row.get("query") or not is_branded(row["query"])
+    ]
+
     # 1. Quick Wins (position 3.0 to 12.5)
     quick_wins = []
     striking_distance = []
@@ -167,12 +278,45 @@ def main():
         if q and is_branded(q):
             continue
 
-        intent_info = classify_query_intent(q) if q else {"intent_bucket": "page_level_aggregate", "ai_resistant_visit_likely": True}
-        rounded_pos = min(12, max(1, int(round(pos))))
-        expected_ctr = CTR_BENCHMARK.get(rounded_pos, 0.012)
-        potential_extra_clicks = max(0, int(round(impr * (expected_ctr - r["ctr"]))))
+        intent_info = classify_query_intent(q) if q else {
+            "intent_bucket": "page_level_aggregate",
+            "ai_click_resistance_hypothesis": "unknown",
+            "ai_resistance_basis": "query_text_unavailable",
+        }
+        rounded_pos = max(1, int(round(pos)))
+        internal_reference = find_internal_ctr_reference(r, reference_rows)
+        expected_ctr = (
+            internal_reference["value"]
+            if internal_reference is not None
+            else CTR_BENCHMARK.get(rounded_pos)
+        )
+        business_priority = business_priority_for_intent(intent_info["intent_bucket"])
+        if internal_reference is not None:
+            ctr_reference = internal_reference
+        elif expected_ctr is None:
+            ctr_reference = {
+                "type": "unavailable",
+                "value": None,
+                "sample_rows": 0,
+                "impressions": 0,
+            }
+        else:
+            ctr_reference = {
+                "type": "external_indicative",
+                "value": expected_ctr,
+                "sample_rows": 0,
+                "impressions": 0,
+            }
 
-        enriched = {**r, **intent_info, "benchmark_ctr": expected_ctr, "estimated_click_upside": potential_extra_clicks}
+        enriched = {
+            **r,
+            **intent_info,
+            "business_priority": business_priority,
+            "ctr_reference": ctr_reference,
+            "ctr_below_reference": (
+                r["ctr"] < expected_ctr if expected_ctr is not None else None
+            ),
+        }
 
         if 3.0 <= pos <= 12.5:
             quick_wins.append(enriched)
@@ -182,11 +326,18 @@ def main():
         if q and intent_info["intent_bucket"] == "informational_zero_click_risk" and impr >= args.min_impressions * 2:
             zero_click_warnings.append(enriched)
 
-    quick_wins.sort(key=lambda x: (x["estimated_click_upside"], x["impressions"]), reverse=True)
+    quick_wins.sort(
+        key=lambda x: (
+            BUSINESS_PRIORITY_RANK[x["business_priority"]],
+            CTR_BELOW_REFERENCE_RANK[x["ctr_below_reference"]],
+            x["impressions"],
+        ),
+        reverse=True,
+    )
     striking_distance.sort(key=lambda x: (1 if "commercial" in x["intent_bucket"] or "transactional" in x["intent_bucket"] else 0, x["impressions"]), reverse=True)
 
-    # 2. Cannibalization detection
-    cannibalization_pairs = []
+    # 2. Exact-query coexistence candidate detection
+    coexistence_candidates = []
     if "query" in col_map and "page" in col_map:
         by_query: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
         for r in rows:
@@ -201,12 +352,21 @@ def main():
             total_impr = sum(x["impressions"] for x in plist)
             secondary_share = (total_impr - plist[0]["impressions"]) / total_impr if total_impr else 0
             if secondary_share >= 0.15:
-                cannibalization_pairs.append({
+                coexistence_candidates.append({
                     "detection_mode": "exact_query_multi_page",
                     "query": q,
+                    "status": "coexistence_observed",
+                    "recommended_action": "no_action_until_validated",
+                    "required_checks": [
+                        "read_both_content",
+                        "check_canonicals",
+                        "segment_by_date_country_device",
+                        "check_temporal_coexistence_and_rank_oscillation",
+                        "validate_intent_and_page_purpose",
+                    ],
                     "total_impressions": total_impr,
                     "secondary_impression_share": round(secondary_share, 3),
-                    "competing_pages": [
+                    "coexisting_pages": [
                         {
                             "page": p["page"],
                             "impressions": p["impressions"],
@@ -217,7 +377,7 @@ def main():
                         for p in plist[:5]
                     ],
                 })
-        cannibalization_pairs.sort(key=lambda x: x["total_impressions"], reverse=True)
+        coexistence_candidates.sort(key=lambda x: x["total_impressions"], reverse=True)
 
     # Also check URL slug token overlap if Pages CSV is provided or main file has pages
     page_rows = rows if ("page" in col_map and "query" not in col_map) else []
@@ -255,7 +415,7 @@ def main():
         "brand_terms_excluded": brand_terms,
         "quick_wins_pos_3_to_12": quick_wins[: args.top],
         "striking_distance_pos_13_to_20": striking_distance[: args.top],
-        "exact_query_cannibalization": cannibalization_pairs[: args.top],
+        "exact_query_coexistence_candidates": coexistence_candidates[: args.top],
         "url_slug_overlap_candidates": slug_overlaps[: args.top],
         "ai_zero_click_risk_queries": zero_click_warnings[:10],
     }

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <b>English</b> · <a href="examples/prompt-cheatsheet.md">14 Workflow Prompts</a>
+  <a href="README.md">简体中文</a> · <b>English</b> · <a href="examples/prompt-cheatsheet.md">18 Workflow Prompts</a>
 </p>
 
 ---
@@ -49,10 +49,10 @@ npx skills add Lee-NG915/dtc-seo-skill --skill dtc-seo-audit
 | :--- | :--- | :--- | :--- |
 | **[`dtc-seo`](skills/dtc-seo/SKILL.md)** | 90-day growth roadmap, traffic-drop triage, shared `.agents/seo-context.md` bootstrapper & task router | Evidence Gates (`Observed` / `Inferred` / `Unknown`) | Full Storefront Strategy |
 | **[`dtc-seo-audit`](skills/dtc-seo-audit/SKILL.md)** | **9-Point Index Audit**, Sitemap URL Inventory, faceted/variant/OOS crawl surgery, **Core Web Vitals**, Hreflang | `audit_site.py` · `fetch_page.py` · `render_html_report.py` | Home / PLP / PDP / Multi-Market |
-| **[`dtc-seo-keywords`](skills/dtc-seo-keywords/SKILL.md)** | AI-resistant buyer keywords, **GSC Pos 3–12 Quick Wins**, **Cannibalization resolution**, **Category×Scenario×Attribute Matrix** | `analyze_gsc_csv.py` | Collections / PDPs / Guides |
+| **[`dtc-seo-keywords`](skills/dtc-seo-keywords/SKILL.md)** | Buyer-intent keywords, **business-first GSC Quick Wins**, **SERP-overlap clustering**, **coexistence-to-cannibalization gates**, **Category×Scenario×Attribute Matrix** | `analyze_gsc_csv.py` with labeled internal CTR references and no promised click uplift | Collections / PDPs / Guides |
 | **[`dtc-seo-storefront`](skills/dtc-seo-storefront/SKILL.md)** | PLP/PDP conversion-SEO blueprint, **Buyer Objection Proofing**, **5–7 Strategic FAQs**, **Programmatic SEO**, **Product-Led Tools** | Anti-doorway pSEO gates & calculator specs | Collections (PLP) & Products (PDP) |
-| **[`dtc-seo-content`](skills/dtc-seo-content/SKILL.md)** | **AEO Buying-Guide Clusters**, `[EVIDENCE SLOT]` **Content Briefs**, **Semantic Entities**, **Commercial Internal Link Graph** | `analyze_internal_links.py` (works on local repo or live URL without GSC) | Buying Guides / Comparisons / Links |
-| **[`dtc-seo-geo-schema`](skills/dtc-seo-geo-schema/SKILL.md)** | `ProductGroup` / shipping & return / `FAQPage` JSON-LD + visible HTML parity, **AI Crawler Matrix** (`OAI-SearchBot` vs `GPTBot`), **GEO Citability**, `llms.txt` | `check_schema.py` | Storefront Schema & AI Search |
+| **[`dtc-seo-content`](skills/dtc-seo-content/SKILL.md)** | **Content relevance & evidence audits**, **AEO Buying-Guide Clusters**, evidence-slotted briefs, **GSC-prioritized commercial links** | `analyze_internal_links.py` (local/live graph + optional GSC join) and content-audit template | Buying Guides / Comparisons / Links |
+| **[`dtc-seo-geo-schema`](skills/dtc-seo-geo-schema/SKILL.md)** | Data-derived JSON-LD with stable entity `@id`s, **AI Crawler Matrix**, **GEO citability and repeatable observations**, `llms.txt` | `check_schema.py` with entity-graph conflict/reference audit + GEO ledger | Storefront Schema & AI Search |
 
 ---
 

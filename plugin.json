@@ -12,7 +12,7 @@
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Audit https://example.com for 9-point indexability, sitemap inventory, and GEO readiness, then save an HTML report",
-    "Analyze my GSC CSV export to find position 3-12 Quick Wins and keyword cannibalization pairs",
+    "Analyze my GSC CSV export for business-first position 3-12 Quick Wins and query-level URL coexistence candidates",
     "Build an AEO buying-guide cluster, buyer objection proof table, and 6 strategic FAQs for our flagship product category"
   ]
 }

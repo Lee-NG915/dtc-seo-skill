@@ -1,5 +1,12 @@
 # Production JSON-LD, `robots.txt` AI Policy & `llms.txt` Templates
 
+## Non-negotiable entity-graph rules
+
+- Generate every JSON-LD block from **one canonical Schema data source** derived from the same commerce, CMS, author, and organization records that render the visible page. Do not maintain independently authored Schema copies.
+- Define `Organization`, `WebSite`, and `Person` at stable, absolute `@id` URLs **once in each assembled page or site export**. Every other node must reuse those entities with reference-only objects such as `{"@id": "https://example.com/#organization"}`; do not redefine them inline.
+- Keep names, URLs, prices, authors, dates, ratings, availability, and other claims consistent with visible content. A valid graph does not justify markup for content users cannot see.
+- Never infer or emit `HowTo` merely because a title or heading contains words such as "how to". Use `HowTo` only when the page visibly provides real, ordered instructional steps and the implementation is deliberately reviewed.
+
 ## 1. Multi-Variant DTC `ProductGroup` JSON-LD (Shopify / Next.js Ready)
 
 ```json
@@ -73,6 +80,38 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://example.com/#organization",
+      "name": "ExampleHome",
+      "url": "https://example.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://example.com/logo.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#website",
+      "name": "ExampleHome",
+      "url": "https://example.com/",
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://example.com/authors/alex-chen#person",
+      "name": "Alex Chen",
+      "url": "https://example.com/authors/alex-chen",
+      "jobTitle": "Lead Furniture Product Engineer",
+      "sameAs": [
+        "https://www.linkedin.com/in/alexchen-example"
+      ],
+      "worksFor": {
+        "@id": "https://example.com/#organization"
+      }
+    },
+    {
       "@type": "BlogPosting",
       "@id": "https://example.com/blogs/guides/modular-sofa-buying-guide#article",
       "headline": "How to Choose a Modular Sofa for Small Apartments (2026 Sizing Guide)",
@@ -81,26 +120,19 @@
       "datePublished": "2026-06-15T08:00:00Z",
       "dateModified": "2026-11-20T10:30:00Z",
       "author": {
-        "@type": "Person",
-        "name": "Alex Chen",
-        "jobTitle": "Lead Furniture Product Engineer",
-        "url": "https://example.com/authors/alex-chen",
-        "sameAs": [
-          "https://www.linkedin.com/in/alexchen-example"
-        ]
+        "@id": "https://example.com/authors/alex-chen#person"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ExampleHome",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://example.com/logo.png"
-        }
+        "@id": "https://example.com/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://example.com/#website"
       },
       "mainEntityOfPage": "https://example.com/blogs/guides/modular-sofa-buying-guide"
     },
     {
       "@type": "BreadcrumbList",
+      "@id": "https://example.com/blogs/guides/modular-sofa-buying-guide#breadcrumb",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
         { "@type": "ListItem", "position": 2, "name": "Buying Guides", "item": "https://example.com/blogs/guides" },

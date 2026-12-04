@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b>简体中文</b> · <a href="README.en.md">English</a> · <a href="examples/prompt-cheatsheet.md">14 大实战提问速查表</a>
+  <b>简体中文</b> · <a href="README.en.md">English</a> · <a href="examples/prompt-cheatsheet.md">18 大实战提问速查表</a>
 </p>
 
 <p align="center">
@@ -74,20 +74,20 @@ mkdir -p .agents/skills && cp -r dtc-seo-skill/skills/* .agents/skills/
 | :--- | :--- | :--- | :--- |
 | **[`dtc-seo`](skills/dtc-seo/SKILL.md)** | 全站 90 天增长路线图、自然流量下滑排障、`.agents/seo-context.md` 初始化与任务分发 | 严格证据闸门（`Observed` / `Inferred` / `Unknown`） | 全站策略与路由 |
 | **[`dtc-seo-audit`](skills/dtc-seo-audit/SKILL.md)** | **9 点索引审计**、Sitemap 目录资产盘点、多维筛选器/变体/断货 4 态治理、**CWV 慢页面提速**、Hreflang 校验 | `audit_site.py` · `fetch_page.py` · `render_html_report.py`（直出独立 HTML 报告） | 首页 / PLP / PDP / 多市场 |
-| **[`dtc-seo-keywords`](skills/dtc-seo-keywords/SKILL.md)** | 高购买意图与抗 AI 零点击选词、**GSC 排名 3–12 名快速见效项**、**关键词蚕食治理**、**品类×场景×属性矩阵** | `analyze_gsc_csv.py`（秒级解析中英文 GSC 导出 CSV） | Collection / PDP / 选购专题 |
+| **[`dtc-seo-keywords`](skills/dtc-seo-keywords/SKILL.md)** | 高购买意图选词、**业务优先的 GSC 快速见效项**、**SERP Overlap 聚类**、**共存→蚕食确认门禁**、**品类×场景×属性矩阵** | `analyze_gsc_csv.py`（内部 CTR 基准优先，不承诺虚假点击增量） | Collection / PDP / 选购专题 |
 | **[`dtc-seo-storefront`](skills/dtc-seo-storefront/SKILL.md)** | Collection(PLP) / 商详页(PDP) 架构、**买家异议转证据**、**5–7 条战略 FAQ**、**程序化 SEO(pSEO)**、**选购计算器小工具规格** | 防薄内容门禁模板 + 交互式工具产品/研发双规格书 | Collection (PLP) / 商详页 (PDP) |
-| **[`dtc-seo-content`](skills/dtc-seo-content/SKILL.md)** | **AEO 导购内容簇**、带强制证据槽位的 **Content Brief**、**语义实体与核查表**、**向 Collection/PDP 输血的商业内链** | `analyze_internal_links.py`（无需 GSC，支持直接扫本地代码目录或线上站） | 购买指南 / 对比评测页 / 站内内链 |
-| **[`dtc-seo-geo-schema`](skills/dtc-seo-geo-schema/SKILL.md)** | `ProductGroup`/物流退换货/`FAQPage` JSON-LD 校验与生成、**AI 爬虫准入矩阵**（区分 `OAI-SearchBot` 与 `GPTBot`）、**GEO 可引用块改造**、`llms.txt` | `check_schema.py`（同时校验 JSON 语法 + 富结果字段 + 页面可见文本一致性） | 全站结构化数据 & AI 检索 |
+| **[`dtc-seo-content`](skills/dtc-seo-content/SKILL.md)** | **内容相关性与证据审计**、**AEO 导购内容簇**、带证据槽位的 **Content Brief**、**GSC 排序的商业内链** | `analyze_internal_links.py`（本地/线上链接图 + 可选 GSC 联表）+ 内容审计模板 | 购买指南 / 对比评测页 / 站内内链 |
+| **[`dtc-seo-geo-schema`](skills/dtc-seo-geo-schema/SKILL.md)** | 数据派生 JSON-LD 与稳定 `@id` 实体图、**AI 爬虫准入矩阵**、**GEO 可引用内容块与复测台账**、`llms.txt` | `check_schema.py`（Schema + 可见内容 + 实体图冲突/引用审计）+ GEO 观测模板 | 全站结构化数据 & AI 检索 |
 
 ---
 
-## 覆盖的 14 大高频实战场景（运营 & 研发拿来即用）
+## 覆盖的 18 大高频实战场景（运营 & 研发拿来即用）
 
 完整提问模板见 👉 **[`examples/prompt-cheatsheet.md`](examples/prompt-cheatsheet.md)**
 
 ### 👩‍💼 运营人员直接这样问（无需写代码，直接拿表格与文案）
 - **GSC 快速提分（3–12 名）**：`分析 examples/sample-gsc-export.csv（排除品牌词 demohome），找出排名 3–12 名的快速见效项，直接给我改写好的 Title、Meta、首屏要点和内链建议。`
-- **关键词蚕食裁决**：`检查这份 GSC 表里有哪些词出现两个页面互相抢排名？告诉我保留哪个主页面，另一个做 301 合并还是拆分意图。`
+- **关键词共存与蚕食确认**：`检查这份 GSC 表里有哪些词出现多个 URL。先按时间、国家、设备、Canonical 和实际内容确认是否冲突；证据不足时不要建议 301，允许维持现状。`
 - **品类 × 场景 × 属性扩页矩阵**：`围绕 modular sofa 构建品类×场景×属性矩阵，区分哪些建二级 Collection 聚合页，哪些写购买指南。`
 - **买家异议处理 & 战略性 FAQ**：`针对客户怕沙发进不了窄电梯门、怕猫抓坏面料的顾虑，输出商详页异议证据模块 + 6 条可被 AI 独立引用的战略性 FAQ。`
 - **AEO 导购内容簇 & 内容简报**：`围绕核心品类规划 AEO 导购内容簇，并为支柱指南页生成带强制实测数据槽位（Evidence Slot）的写作简报。`

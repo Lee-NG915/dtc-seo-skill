@@ -38,7 +38,7 @@ Before running any multi-step workflow, check if `.agents/seo-context.md` exists
 
 ---
 
-## 3. Task Routing Matrix (14 High-Frequency Playbooks)
+## 3. Task Routing Matrix (18 High-Frequency Playbooks)
 
 Route specific jobs directly to the matching specialist skill so context stays lean:
 
@@ -46,10 +46,10 @@ Route specific jobs directly to the matching specialist skill so context stays l
 | :--- | :--- | :--- |
 | Page not indexed, crawl waste, faceted URL bloat, broken canonicals/hreflang, full technical check | `dtc-seo-audit` | 9-Point Index Audit, Sitemap Inventory, Storefront Crawl Traps |
 | Site feels slow, poor LCP/INP/CLS, heavy Shopify apps/scripts | `dtc-seo-audit` | Core Web Vitals Top-5 Slowest Pages & Script Triage |
-| "What keywords should we target?", GSC export analysis, ranking pos 3–12 stagnation, two pages competing | `dtc-seo-keywords` | Commercial/AI-Resistant Keywords, GSC Quick Wins, Cannibalization, Category×Scenario×Attribute Matrix |
+| "What keywords should we target?", GSC export analysis, ranking pos 3–12 stagnation, raw keyword clustering, two pages coexisting on one query | `dtc-seo-keywords` | Commercial/AI-Click-Resistance Hypotheses, Business-First GSC Quick Wins, SERP-Overlap Clustering, Coexistence→Cannibalization Gates, Category×Scenario×Attribute Matrix |
 | Optimize Collection (PLP) or Product (PDP) pages, low conversion copy, buyer hesitation, scale landing pages, interactive calculators | `dtc-seo-storefront` | Buyer Objection Proofing, 5–7 Strategic FAQs, Programmatic SEO (`pSEO`), Product-Led Interactive Tools |
-| Topic clusters, buying-guide briefs, E-E-A-T entity gaps, content refresh, internal linking | `dtc-seo-content` | AEO Buying-Guide Clusters, Evidence-Slot Briefs, Semantic Entities, Guide→PLP/PDP Internal Linking |
-| Missing rich snippets, `Product`/`ProductGroup`/`Article` JSON-LD, AI crawler rules (`OAI-SearchBot` vs `GPTBot`), ChatGPT/Perplexity citations, `llms.txt` | `dtc-seo-geo-schema` | Verified JSON-LD Engineering, AI Crawler Matrix, GEO Citability Blocks |
+| Existing-page quality/intent audit, topic clusters, buying-guide briefs, E-E-A-T entity gaps, content refresh, GSC-prioritized internal linking | `dtc-seo-content` | Content Relevance & Evidence Audit, AEO Buying-Guide Clusters, Evidence-Slot Briefs, Semantic Entities, Guide→PLP/PDP Internal Link Graph + GSC Priorities |
+| Missing rich snippets, `Product`/`ProductGroup`/`Article` JSON-LD, entity `@id` conflicts, AI crawler rules (`OAI-SearchBot` vs `GPTBot`), repeated ChatGPT/Perplexity observations, `llms.txt` | `dtc-seo-geo-schema` | Derived JSON-LD + Entity Graph Audit, AI Crawler Matrix, GEO Citability Blocks, Repeatable GEO Observation Ledger |
 
 ---
 
@@ -65,7 +65,7 @@ Evaluate strictly in **search pipeline dependency order**—never blame an "algo
 
 ### Workflow B: 90-Day DTC Storefront SEO & GEO Execution Roadmap
 Structure every roadmap into three concrete sprints:
-- **Days 1–15 (Unblock & Quick Wins)**: Fix P1 indexation/canonical/schema blockers; execute GSC Pos 3–12 Quick Wins on existing money pages; resolve top cannibalization pairs.
+- **Days 1–15 (Unblock & Quick Wins)**: Fix P1 indexation/canonical/schema blockers; execute business-first GSC Pos 3–12 Quick Wins on existing money pages; review top coexistence candidates and execute only validated cannibalization resolutions.
 - **Days 16–45 (Storefront & Money-Page Strengthening)**: Upgrade top PLPs & PDPs with Category×Scenario architecture, VOC buyer-objection blocks, 5–7 strategic FAQs, `ProductGroup` + shipping/return JSON-LD, and GEO citable spec tables.
 - **Days 46–90 (Content Flywheel & Scale)**: Launch AEO topic clusters that funnel internal link equity into PLPs/PDPs, refresh decaying posts, and roll out gated Programmatic SEO comparisons (`Brand vs Competitor`) or 1 Product-Led sizing/comparison tool.
 
@@ -78,6 +78,8 @@ Every deliverable across the `dtc-seo` suite MUST end with actionable clarity fo
 1. **Pre-Decision Verdict Card**:
    - **State**: `Critical` | `Needs Improvement` | `Healthy`
    - **Evidence Ledger**: Explicitly tag claims as `[Observed]` (with URL/file/script proof), `[Inferred]`, or `[Unknown — Needs GSC/Crawl Data]`.
-   - **Prioritized Actions (`P1` / `P2` / `P3`)**: Each with **Impact**, **Confidence**, **Effort**, and **How to Verify**.
+   - **Prioritized Actions (`P1` / `P2` / `P3`)**: Each with **Impact**, **Confidence**, **Effort**, **Risk**, **Dependency**, and **How to Verify**.
+   - **High-Risk Change Gate**: Merges, `301` redirects, URL removals/changes, and broad rewrites require explicit human approval, a destination/rollback plan, and a pre-change baseline. `insufficient_data` and `no_action` are valid verdicts.
+   - **Verification States**: Separate `Fix Implemented` → `Fix Deployed & Technically Verified` → `Search/GEO Outcome Observed`. Never present deployment as proof of ranking, citation, or conversion impact.
 2. **Operator Handoff (`运营直接执行`)**: Ready-to-use tables (TDK rewrites, keyword-to-URL maps, collection taxonomy, objection-proof copy, FAQ pairs, editorial briefs, internal link source→anchor→target sheet).
 3. **Engineer Handoff (`研发代码落地`)**: File paths, exact HTML/Liquid/JSX/Astro metadata & JSON-LD diffs, `robots.txt`/canonical rules, rollback notes, and CLI verification commands.

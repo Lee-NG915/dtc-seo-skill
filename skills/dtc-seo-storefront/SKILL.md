@@ -53,7 +53,7 @@ Never write filler FAQs ("How do I place an order?"). Follow strict semantic div
 ### Playbook 4: Programmatic SEO (`程序化SEO / pSEO`)
 Scale landing pages from structured catalog, comparison, or attribute data **only when every page earns its existence**. Load [storefront-templates.md](./references/storefront-templates.md) and enforce 3 mandatory launch gates:
 1. **Dataset Inventory**: Audit real structured fields available (SKU dimensions, materials, room size compatibility, competitor spec matrices, climate/care guides).
-2. **Uniqueness & Anti-Doorway Gate**: Define exactly what changes across pages beyond swapping city/adjective tokens. **Reject** any pSEO batch where `< 40%` of primary value differs, or where `< 3` real products match a collection template.
+2. **Per-Page Evidence & Anti-Doorway Gate**: Every proposed URL MUST name its own verifiable data, customer case, real measurement, unique layout/specification, or equivalent decision asset. Reject pages that only swap city/adjective tokens or paraphrase a shared template; text-similarity percentages are not proof of unique value. Collection templates additionally require at least `3` real matching products and must follow the stricter in-stock/noindex rules in the reference template.
 3. **Reusable Template + Staged Rollout**: Ship a master template + sample 10–20 pages first, verify indexation and impressions over 28 days before generating hundreds.
 
 ### Playbook 5: Product-Led Interactive SEO (`产品驱动型SEO`)

@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "dtc-seo-skill",
-      "description": "1 orchestrator + 5 specialist DTC storefront SEO/GEO skills (Technical & 9-Point Index Audit, GSC Quick Wins & Cannibalization, PLP/PDP Objections/FAQ/pSEO/Tools, AEO Buying-Guide Clusters & Internal Links, JSON-LD Schema & AI Search Visibility)",
+      "description": "1 orchestrator + 5 specialist DTC storefront SEO/GEO skills (Technical & 9-Point Index Audit, Business-First GSC Quick Wins & Coexistence Gates, PLP/PDP Objections/FAQ/pSEO/Tools, Content Audits/AEO Clusters/GSC-Prioritized Links, Entity-Graph Schema & Repeatable GEO Observations)",
       "source": "./"
     }
   ]

@@ -148,6 +148,81 @@ def normalize_types(node: Dict[str, Any]) -> List[str]:
     return []
 
 
+def audit_entity_graph(nodes: List[Dict[str, Any]], target: str) -> Dict[str, Any]:
+    definitions: Dict[str, List[Dict[str, Any]]] = {}
+    references: Dict[str, set] = {}
+    entity_counts: Dict[str, int] = {}
+
+    def collect_references(value: Any, source_id: str):
+        if isinstance(value, dict):
+            reference_id = value.get("@id")
+            if set(value) == {"@id"} and isinstance(reference_id, str) and reference_id:
+                resolved_id = urllib.parse.urljoin(target, reference_id)
+                target_parts = urllib.parse.urlsplit(target)
+                reference_parts = urllib.parse.urlsplit(resolved_id)
+                if (reference_parts.scheme, reference_parts.netloc) == (
+                    target_parts.scheme,
+                    target_parts.netloc,
+                ):
+                    references.setdefault(resolved_id, set()).add(source_id)
+                return
+            for child in value.values():
+                collect_references(child, source_id)
+        elif isinstance(value, list):
+            for child in value:
+                collect_references(child, source_id)
+
+    for node in nodes:
+        for entity_type in normalize_types(node):
+            entity_counts[entity_type] = entity_counts.get(entity_type, 0) + 1
+        node_id = node.get("@id")
+        if isinstance(node_id, str) and node_id:
+            resolved_id = urllib.parse.urljoin(target, node_id)
+            definitions.setdefault(resolved_id, []).append(node)
+        source_id = urllib.parse.urljoin(target, node_id) if isinstance(node_id, str) else target
+        collect_references(node, source_id)
+
+    duplicates = []
+    conflicts = []
+    for node_id, matching_nodes in definitions.items():
+        serialized_definitions: Dict[str, int] = {}
+        for node in matching_nodes:
+            serialized = json.dumps(node, sort_keys=True, ensure_ascii=False)
+            serialized_definitions[serialized] = serialized_definitions.get(serialized, 0) + 1
+        for definition_count in serialized_definitions.values():
+            if definition_count > 1:
+                duplicates.append({"@id": node_id, "definition_count": definition_count})
+
+        conflicting_fields = set()
+        for field in ("@type", "name", "url", "logo", "sameAs"):
+            values = {
+                json.dumps(node[field], sort_keys=True, ensure_ascii=False)
+                for node in matching_nodes
+                if field in node
+            }
+            if len(values) > 1:
+                conflicting_fields.add(field)
+        if conflicting_fields:
+            conflicts.append({
+                "@id": node_id,
+                "conflicting_fields": sorted(conflicting_fields),
+            })
+
+    unresolved = [
+        {"@id": reference_id, "referenced_by": sorted(sources)}
+        for reference_id, sources in references.items()
+        if reference_id not in definitions
+    ]
+
+    return {
+        "ids_defined": sorted(definitions),
+        "duplicate_id_definitions": sorted(duplicates, key=lambda item: item["@id"]),
+        "conflicting_id_definitions": conflicts,
+        "unresolved_internal_references": sorted(unresolved, key=lambda item: item["@id"]),
+        "site_wide_entity_counts": dict(sorted(entity_counts.items())),
+    }
+
+
 def validate_node(node: Dict[str, Any], visible_low: str) -> Dict[str, Any]:
     types = normalize_types(node)
     primary = types[0] if types else "Unknown"
@@ -288,6 +363,7 @@ def main():
 
     syntax_errors = []
     validated_nodes = []
+    graph_nodes = []
     for i, raw in enumerate(parser.json_ld_blocks):
         try:
             parsed = json.loads(raw)
@@ -295,6 +371,7 @@ def main():
             syntax_errors.append({"block_index": i, "error": str(err), "snippet": raw[:180]})
             continue
         for node in flatten_nodes(parsed):
+            graph_nodes.append(node)
             validated_nodes.append(validate_node(node, visible_low))
 
     out = {
@@ -303,6 +380,7 @@ def main():
         "json_ld_blocks_found": len(parser.json_ld_blocks),
         "syntax_errors": syntax_errors,
         "validated_entities": validated_nodes,
+        "entity_graph_audit": audit_entity_graph(graph_nodes, args.target),
         "geo_citability_signals": evaluate_geo_citability(parser),
         "layer_distinction_note": (
             "Valid JSON-LD syntax != Google rich-result eligibility != guaranteed SERP display. "

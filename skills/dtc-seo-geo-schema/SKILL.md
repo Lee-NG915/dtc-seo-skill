@@ -29,20 +29,25 @@ python3 scripts/check_schema.py https://example.com/products/modular-sofa --pret
 python3 scripts/check_schema.py https://example.com/blog/post --html-file ./dist/blog/post/index.html --pretty
 ```
 
+Read `entity_graph_audit` alongside property validation. It reports `ids_defined`, equivalent `duplicate_id_definitions`, `conflicting_id_definitions` (including `@type`, `name`, `url`, `logo`, and `sameAs`), `unresolved_internal_references`, and `site_wide_entity_counts`. Resolve conflicts from the canonical source and define missing same-site/fragment entities; external-domain references are not unresolved internal entities.
+
 ---
 
 ## 2. Core Playbooks
 
 ### Playbook 1: Production JSON-LD Engineering (With Visible Parity)
-Load [schema-and-geo-templates.md](./references/schema-and-geo-templates.md) and enforce **three strict rules**:
+Load [schema-and-geo-templates.md](./references/schema-and-geo-templates.md) and enforce **six strict rules**:
 1. **Truth & Visible HTML Parity**: Every price, currency, stock availability, rating count, author name, and FAQ answer in JSON-LD MUST appear visibly on the rendered page. Never hardcode fake `AggregateRating` stars.
-2. **Page-Type Schema Mapping**:
+2. **Single Data-Derived Source**: Generate all JSON-LD from one canonical Schema layer backed by the same commerce/CMS data that renders the page. Never maintain unrelated hand-written Schema copies.
+3. **Stable Entity IDs, Defined Once**: Define `Organization`, `WebSite`, and `Person` once at stable absolute `@id` URLs in each assembled page/site export, then reuse reference-only `{"@id": "..."}` objects. Do not redefine an author or publisher inline.
+4. **Page-Type Schema Mapping**:
    - **Single-SKU PDP**: `Product` + `Offer` + `OfferShippingDetails` + `MerchantReturnPolicy` + `AggregateRating` + `BreadcrumbList`.
    - **Multi-Variant PDP (Color / Fabric / Size)**: `ProductGroup` (`productGroupID`, `variesBy`) + `hasVariant` array of `Product` items with SKU-accurate `url`, `image`, `price`, and `availability`.
    - **Collection Page (PLP)**: `CollectionPage` + `BreadcrumbList` (+ optional `ItemList` of visible product URLs).
-   - **Blog Post / Buying Guide**: `Article` or `BlogPosting` (`headline`, `datePublished`, `dateModified`, `image`) + `Person` author (`name`, `url`, `jobTitle`, `sameAs`) + `Organization` publisher.
+   - **Blog Post / Buying Guide**: `Article` or `BlogPosting` (`headline`, `datePublished`, `dateModified`, `image`) referencing one `Person` author and one `Organization` publisher by stable `@id`; include `WebSite` in the same consistent graph.
    - **Homepage / About**: `Organization` (`name`, `url`, `logo`, `sameAs` social/Wiki/Trustpilot profiles, `contactPoint`) + `WebSite`.
-3. **Keep Validation Tiers Separate**: Explicitly remind teams that valid Schema.org syntax != Google Rich Result feature eligibility (e.g., `FAQPage` rich snippets are restricted on Google, though still useful for entity disambiguation and AI extraction) != guaranteed SERP display.
+5. **No Heading-Triggered `HowTo`**: Never generate `HowTo` solely because a title contains "how to" or similar wording. Require visible, genuine ordered steps and deliberate review.
+6. **Keep Validation Tiers Separate**: Explicitly remind teams that valid Schema.org syntax != Google Rich Result feature eligibility (e.g., `FAQPage` rich snippets are restricted on Google, though still useful for entity disambiguation and AI extraction) != guaranteed SERP display.
 
 ### Playbook 2: AI Crawler Access Control (`robots.txt` Precision Matrix)
 Never blindly block all AI bots if the business wants citations and shopping traffic from ChatGPT or Perplexity! Separate **Search/Citation Crawlers** from **Model Training Crawlers**:
@@ -63,6 +68,9 @@ AI engines synthesize answers from **verifiable, self-contained, high-density pa
    - **Decision-Framed Buyer Prompts Check**: Test 5–10 realistic buyer prompts (`best scratch-resistant sectional under $2,500 for small apartment`, `[Brand] vs [Competitor] durability`) and track progress along the **6-Stage GEO Evidence Ladder**:
      `1. Eligible (Crawlable/Indexed)` → `2. Retrieved` → `3. Cited (Linked)` → `4. Mentioned` → `5. Recommended` → `6. Converted`.
 2. **Treat Prompt Checks Honestly**: Label any single live LLM check as a dated sample observation, never a permanent rank guarantee.
+3. **Use the Repeatable Observation Ledger**: Load [geo-observation-ledger.md](./references/geo-observation-ledger.md) for the buyer prompt panel, market/language context, dated raw answers, citations, competitors, six-stage evidence, action, owner, review date, and outcome.
+4. **Write `reports/` Only From Evidence**: Create or append `reports/geo-observations/` Markdown/JSONL after a real dated engine run or supplied export exists; record later outcomes after their measurement window. Static Schema audits must not create observation records.
+5. **No Fabricated Live Testing**: Never fabricate, invent, or simulate a live LLM result or claim an unexecuted test. Keep a single run labeled as a sample, repeat the frozen panel before claiming movement, and require human approval before actions or conclusions.
 
 ### Playbook 4: Pragmatic `llms.txt` Implementation
 - **Fact Check**: Google officially states `llms.txt` does **not** affect Google Search or AI Overviews. Do not pitch `llms.txt` as a magic SEO bullet.

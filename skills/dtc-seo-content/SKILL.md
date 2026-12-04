@@ -2,12 +2,14 @@
 name: dtc-seo-content
 description: >-
   AEO/GEO buying-guide topic clusters, evidence-slotted content briefs, semantic
-  entity coverage, decaying guide refresh, and commercial internal link
-  architecture for DTC e-commerce storefronts. Use when planning buying-guide
-  pillars and comparison articles, writing SEO content briefs, auditing topical
-  entities and pre-publish fact checks, refreshing declining guides, or building
-  internal links into Collection (PLP) and Product (PDP) money pages (including
-  orphan page detection without needing GSC).
+  entity coverage, existing-page content relevance and evidence audits, decaying
+  guide refresh, commercial internal link architecture, and optional
+  GSC-prioritized internal links for DTC e-commerce storefronts. Use when
+  planning buying-guide pillars and comparison articles, writing SEO content
+  briefs, auditing existing-page relevance/evidence or topical entities and
+  pre-publish fact checks, refreshing declining guides, or building and
+  GSC-prioritizing internal links into Collection (PLP) and Product (PDP) money
+  pages (including orphan page detection without needing GSC).
 ---
 
 # AEO Buying-Guide Clusters, Editorial Briefs & Internal Link Engine (`dtc-seo-content`)
@@ -26,13 +28,30 @@ python3 scripts/analyze_internal_links.py --dir ./src --pretty
 
 # Or sample a live website (up to N pages)
 python3 scripts/analyze_internal_links.py --url https://example.com --max-pages 30 --pretty
+
+# Optional: join GSC page exposure and query-by-page evidence to either graph mode
+python3 scripts/analyze_internal_links.py --dir ./src \
+  --gsc-pages-csv ./gsc-pages.csv \
+  --gsc-query-page-csv ./gsc-query-page.csv \
+  --pretty
 ```
+
+GSC exports use `page`, `clicks`, `impressions`, `ctr`, and `position`; the query/page export also uses `query` (header matching is case-insensitive). Full URLs and paths are normalized to a trailing-slash-insensitive path before joining to graph routes. Query parameters are not used as separate page identities.
 
 Use its JSON output to immediately spot:
 - `orphan_pages_zero_contextual_inlinks` (pages receiving zero in-body links)
 - `blog_pages_missing_storefront_money_links` (editorial traffic leaks in DTC mode!)
 - `underlinked_collections_and_products`
 - `weak_generic_anchors_sample` (`click here`, `read more`, `了解更多`)
+- `gsc_prioritized_link_opportunities`: deterministic source/target candidates with `priority`, `priority_reason`, `target_evidence`, `source_evidence`, `requires_semantic_review: true`, and deliberately empty `anchor` / `insertion_context`.
+
+The crawled/local graph is the **only** source of link-existence, inlink-count, and orphan facts. GSC contributes impressions, clicks, CTR, position, and query-intent evidence only:
+- **P1 striking distance**: an underlinked PLP/PDP (`< 2` contextual inlinks) has a commercial, transactional, or comparison-intent query at position 4–15. Included queries carry `intent_bucket` and `intent_evidence`.
+- **P1 high-exposure orphan**: a zero-inlink PLP/PDP has at least 1,000 GSC impressions. This threshold escalates priority; it never removes a lower-exposure page from evidence.
+- **P2 exposed underlinked**: any other GSC-exposed PLP/PDP with fewer than two contextual inlinks remains a candidate, including commercially important low-impression pages. Position 4–15 informational queries are retained under `excluded_noncommercial_position_4_to_15_queries` with an exclusion reason; they do not trigger P1.
+- For each target, only the top three editorial sources with GSC impressions and no existing graph edge to that target are returned, ordered by impressions/clicks. Zero-exposure sources are excluded and the total list is capped at 100 rows. `gsc_prioritized_link_opportunities_limits` records these limits; omission or truncation is not a topical-relevance verdict.
+
+Without GSC arguments, all legacy graph fields retain their behavior and the opportunities array is empty. Layer 2 must still read both pages and verify topical fit before writing an anchor or insertion context. See [the link handoff and validation rules](./references/aeo-and-linking-playbooks.md#4-gsc-candidate-handoff-and-layer-2-review).
 
 ---
 
@@ -64,9 +83,20 @@ Ensure comprehensive topical depth without keyword stuffing:
 2. **Domain Terminology & Standards**: List precise industry terms, material grades, technical protocols, or certifications (e.g., `OEKO-TEX Standard 100`, `Martindale rub test`, `FSC-certified`, `p75 INP`, `BCP 47`).
 3. **Pre-Publish Verification Ledger**: Output a checklist of specific quantitative claims, dates, prices, compatibility specs, or external citations the author must verify before hitting publish.
 
-### Playbook 4: Pre- & Post-Launch Internal Link Engineering (`内链建设`)
+### Playbook 4: Existing-Content Relevance Audit (`现有内容审计`)
+Audit whether an existing URL satisfies the real search task before rewriting it. Do not use word count as a quality score or a decision rule.
+1. **Define the Decision & Evidence Scope**: Record URL, primary query, audience, market/language/device, desired reader decision, audit date, and owner.
+2. **Run Layer 1 With the Existing Fetcher**: Reuse `skills/dtc-seo-audit/scripts/fetch_page.py` for redirects, indexability, canonical, TDK/headings, visible content, links, images, and schema. Record whether the evidence is the **initial HTML** or a separately captured **rendered DOM**; the fetcher itself does not execute JavaScript.
+3. **Inspect the Real SERP**: Record dated, localized result URLs and their actual formats (PLP, PDP, guide, comparison, tool, video, forum, etc.) plus SERP features. Do not infer the dominant format from the keyword alone.
+4. **Name the Gaps**: List concrete unanswered reader questions and every unsupported decision-critical claim. Attach the missing evidence and the page section that needs it rather than prescribing generic “more depth.”
+5. **Identify Unique Value & TDK Work**: Specify first-party tests, measurements, photos, cases, tools, or data that competing results do not provide. Audit title/meta description against the actual intent and offer.
+6. **Publish Limitations With Actions**: Separate deployed content changes from future observed search outcomes and disclose fetch/render/SERP sampling limits. Use the full [content relevance audit template](./references/content-relevance-audit.md).
+
+### Playbook 5: Pre- & Post-Launch Internal Link Engineering (`内链建设`)
 Treat internal linking as a pre-publish checklist item, never an afterthought:
 1. **Pick Priority Target Pages** (new Collection, flagship PDP, or cornerstone buying guide).
-2. **Select Contextual Source Pages**: Identify 5–10 topically related existing pages (via `analyze_internal_links.py`, `site:domain.com "topic"`, or GSC top-impression pages).
-3. **Deliver Ready-to-Paste Link Insertion Rows**:
+2. **Select Contextual Source Pages**: Use graph + optional GSC candidates as a deterministic shortlist, then read the source section and target page to verify topical fit. GSC exposure is not permission to insert an irrelevant link.
+3. **Write Anchors Only After Semantic Review**: A raw analyzer candidate intentionally has `anchor: null` and `insertion_context: null`. Layer 2 supplies these only after confirming a real source section, user need, and target-page match.
+4. **Deliver Ready-to-Paste Link Insertion Rows**:
    - Exact **Source URL/File** → **Target URL** → **Natural Descriptive Anchor Text** (vary anchors naturally; ban generic `here`/`read more`) → **Drafted insertion sentence** ready for the operator or developer to paste before launch!
+5. **Verify the Deployed Graph**: Re-run the analyzer after deployment, confirm the intended contextual edge and no broken/duplicate link, and report orphan removal only when the new graph proves it. Later GSC movement is an observed outcome, not a deployed-fix guarantee.

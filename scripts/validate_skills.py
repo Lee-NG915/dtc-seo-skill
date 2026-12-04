@@ -92,6 +92,12 @@ def main():
         if line_count > 260:
             errors.append(f"{sname}/SKILL.md has {line_count} lines (keep <= 260 for progressive disclosure)")
         check_markdown_links(smd, errors)
+        references_dir = os.path.join(sdir, "references")
+        if os.path.isdir(references_dir):
+            for dirpath, _, filenames in os.walk(references_dir):
+                for filename in sorted(filenames):
+                    if filename.endswith(".md"):
+                        check_markdown_links(os.path.join(dirpath, filename), errors)
 
     for main_doc in ["README.md", "README.en.md", "examples/prompt-cheatsheet.md"]:
         p = os.path.join(ROOT, main_doc)
@@ -164,6 +170,7 @@ def main():
         ]))
         assert sc_out["json_ld_blocks_found"] == 1
         assert len(sc_out["syntax_errors"]) == 0
+        assert "entity_graph_audit" in sc_out
 
         # Test analyze_gsc_csv.py
         gsc_out = json.loads(run_cmd([
@@ -171,7 +178,9 @@ def main():
             "examples/sample-gsc-export.csv", "--brand", "demohome",
         ]))
         assert len(gsc_out["quick_wins_pos_3_to_12"]) >= 3
-        assert len(gsc_out["exact_query_cannibalization"]) >= 2
+        assert len(gsc_out["exact_query_coexistence_candidates"]) >= 2
+        assert "exact_query_cannibalization" not in gsc_out
+        assert "estimated_click_upside" not in json.dumps(gsc_out)
 
         # Test analyze_internal_links.py
         blog_dir = os.path.join(tmp, "site")
@@ -188,6 +197,7 @@ def main():
             "--dir", blog_dir,
         ]))
         assert "/blogs/dead-end" in lk_out["blog_pages_missing_storefront_money_links"]
+        assert lk_out["gsc_prioritized_link_opportunities"] == []
 
         # Test render_html_report.py
         rep_json = os.path.join(tmp, "summary.json")
@@ -212,10 +222,19 @@ def main():
             print(" -", e)
         sys.exit(1)
 
+    # 4. Business Behavior Tests (not just script smoke tests)
+    try:
+        run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"])
+    except RuntimeError as exc:
+        print("VALIDATION FAILED:")
+        print(" -", str(exc))
+        sys.exit(1)
+
     print(json.dumps({
         "ok": True,
         "skills_validated": len(EXPECTED_SKILLS),
         "scripts_smoke_tested": 5,
+        "behavior_tests": "passed",
         "message": "All SKILL.md manifests, links, plugin configs, and deterministic Python scripts passed validation.",
     }, indent=2))
 
